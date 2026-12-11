@@ -1,5 +1,5 @@
 /**
- * Lumen — Login demo app
+ * Sonydig — Login demo app
  * React Native CLI · TypeScript · Android
  *
  * Auth is MOCKED for client demonstration. See src/services/authService.ts.

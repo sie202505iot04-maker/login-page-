@@ -6,7 +6,7 @@
  * Replace `services/authService.ts` with real API calls before production.
  */
 export const APP_CONFIG = {
-  brandName: 'Lumen',
+  brandName: 'Sonydig',
   tagline: 'Your workspace, beautifully organised',
   /** Shows the "Demo mode" ribbon and demo credential hints in the UI. */
   demoMode: true,
@@ -18,12 +18,12 @@ export const APP_CONFIG = {
 export const DEMO_ACCOUNTS = [
   {
     name: 'Alex Morgan',
-    email: 'demo@lumen.app',
+    email: 'demo@sonydig.app',
     password: 'Demo@1234',
   },
   {
     name: 'Client Reviewer',
-    email: 'client@lumen.app',
+    email: 'client@sonydig.app',
     password: 'Review@2026',
   },
 ] as const;

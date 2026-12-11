@@ -95,12 +95,12 @@ android {
         // Production signing: define these four properties in
         // ~/.gradle/gradle.properties (recommended) or android/gradle.properties.
         // See README -> "Generate a signed release APK".
-        if (project.hasProperty('LUMEN_UPLOAD_STORE_FILE')) {
+        if (project.hasProperty('SONYDIG_UPLOAD_STORE_FILE')) {
             release {
-                storeFile file(LUMEN_UPLOAD_STORE_FILE)
-                storePassword LUMEN_UPLOAD_STORE_PASSWORD
-                keyAlias LUMEN_UPLOAD_KEY_ALIAS
-                keyPassword LUMEN_UPLOAD_KEY_PASSWORD
+                storeFile file(SONYDIG_UPLOAD_STORE_FILE)
+                storePassword SONYDIG_UPLOAD_STORE_PASSWORD
+                keyAlias SONYDIG_UPLOAD_KEY_ALIAS
+                keyPassword SONYDIG_UPLOAD_KEY_PASSWORD
             }
         }
     }

@@ -72,7 +72,7 @@ describe('Login screen', () => {
 
   it('handles invalid credentials', async () => {
     await renderApp();
-    await signInAs('demo@lumen.app', 'Wrong@1234');
+    await signInAs('demo@sonydig.app', 'Wrong@1234');
     expect(await screen.findByTestId('login-error')).toBeTruthy();
     expect(
       screen.getByText(/email or password you entered is incorrect/),
@@ -110,31 +110,31 @@ describe('Auth flow', () => {
   it('persists the session only when Remember me is checked', async () => {
     await renderApp();
     await fireEvent.press(screen.getByTestId('remember-me'));
-    await signInAs('demo@lumen.app', 'Demo@1234');
+    await signInAs('demo@sonydig.app', 'Demo@1234');
     await screen.findByTestId('dashboard');
-    expect(await AsyncStorage.getItem('@lumen/session')).toContain(
-      'demo@lumen.app',
+    expect(await AsyncStorage.getItem('@sonydig/session')).toContain(
+      'demo@sonydig.app',
     );
-    expect(await AsyncStorage.getItem('@lumen/rememberedEmail')).toBe(
-      '"demo@lumen.app"',
+    expect(await AsyncStorage.getItem('@sonydig/rememberedEmail')).toBe(
+      '"demo@sonydig.app"',
     );
   });
 
   it('does not persist the session when Remember me is unchecked', async () => {
     await renderApp();
-    await signInAs('demo@lumen.app', 'Demo@1234');
+    await signInAs('demo@sonydig.app', 'Demo@1234');
     await screen.findByTestId('dashboard');
-    expect(await AsyncStorage.getItem('@lumen/session')).toBeNull();
+    expect(await AsyncStorage.getItem('@sonydig/session')).toBeNull();
   });
 
   it('restores a remembered session on launch', async () => {
     await AsyncStorage.setItem(
-      '@lumen/session',
+      '@sonydig/session',
       JSON.stringify({
         user: {
           id: 'demo-1',
           name: 'Alex Morgan',
-          email: 'demo@lumen.app',
+          email: 'demo@sonydig.app',
           createdAt: '',
         },
         token: 'mock.x.y',
@@ -151,11 +151,11 @@ describe('Auth flow', () => {
     await renderApp();
     await fireEvent.changeText(
       screen.getByTestId('email-input'),
-      'demo@lumen.app',
+      'demo@sonydig.app',
     );
     await fireEvent.press(screen.getByTestId('go-forgot'));
     const input = await screen.findByTestId('forgot-email-input');
-    expect(input.props.value).toBe('demo@lumen.app');
+    expect(input.props.value).toBe('demo@sonydig.app');
     await fireEvent.press(screen.getByTestId('send-reset-button'));
     expect(await screen.findByTestId('reset-sent')).toBeTruthy();
     expect(screen.getByText('Check your inbox')).toBeTruthy();

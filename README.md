@@ -1,4 +1,4 @@
-# Lumen — Login App (React Native CLI · TypeScript · Android)
+# Sonydig — Login App (React Native CLI · TypeScript · Android)
 
 A production-style authentication experience built with **React Native CLI 0.88.2** and **TypeScript** (no Expo). It includes a polished Login screen, Registration, Forgot Password, a Dashboard and Logout, with a native Android project that opens directly in Android Studio.
 
@@ -21,8 +21,8 @@ A production-style authentication experience built with **React Native CLI 0.88.
 
 | Name | Email | Password |
 |---|---|---|
-| Alex Morgan | `demo@lumen.app` | `Demo@1234` |
-| Client Reviewer | `client@lumen.app` | `Review@2026` |
+| Alex Morgan | `demo@sonydig.app` | `Demo@1234` |
+| Client Reviewer | `client@sonydig.app` | `Review@2026` |
 
 Tip: tap **Use** on the DEMO MODE card on the login screen to fill in the first account.
 You can also create a new account on the **Create account** screen. It is stored on the device and can sign in immediately.
@@ -31,7 +31,7 @@ You can also create a new account on the **Create account** screen. It is stored
 
 1. Tap **Sign In** with empty fields to see the validation messages.
 2. Type `abc` as the email to see the email format error.
-3. Enter `demo@lumen.app` with a wrong password to see the "incorrect email or password" message and remaining attempts. Five failures in a row lock sign-in for 30 seconds.
+3. Enter `demo@sonydig.app` with a wrong password to see the "incorrect email or password" message and remaining attempts. Five failures in a row lock sign-in for 30 seconds.
 4. Tap the eye icon to show or hide the password.
 5. Check **Remember me**, sign in with the demo account, then close the app fully and reopen it. You stay signed in.
 6. Tap **Sign Out** on the dashboard and confirm.
@@ -209,16 +209,16 @@ The APK includes all 4 CPU architectures. For a smaller demo APK, build only for
 
 1. Create an upload keystore (keep it and its passwords safe; never commit it):
    ```bash
-   keytool -genkeypair -v -storetype PKCS12 -keystore lumen-upload.keystore \
-     -alias lumen-upload -keyalg RSA -keysize 2048 -validity 10000
+   keytool -genkeypair -v -storetype PKCS12 -keystore sonydig-upload.keystore \
+     -alias sonydig-upload -keyalg RSA -keysize 2048 -validity 10000
    ```
-2. Move `lumen-upload.keystore` into `android/app/`.
+2. Move `sonydig-upload.keystore` into `android/app/`.
 3. Add these to `~/.gradle/gradle.properties` (recommended) or `android/gradle.properties`:
    ```properties
-   LUMEN_UPLOAD_STORE_FILE=lumen-upload.keystore
-   LUMEN_UPLOAD_KEY_ALIAS=lumen-upload
-   LUMEN_UPLOAD_STORE_PASSWORD=*****
-   LUMEN_UPLOAD_KEY_PASSWORD=*****
+   SONYDIG_UPLOAD_STORE_FILE=sonydig-upload.keystore
+   SONYDIG_UPLOAD_KEY_ALIAS=sonydig-upload
+   SONYDIG_UPLOAD_STORE_PASSWORD=*****
+   SONYDIG_UPLOAD_KEY_PASSWORD=*****
    ```
 4. Build:
    ```bash

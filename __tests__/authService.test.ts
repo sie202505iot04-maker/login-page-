@@ -25,7 +25,7 @@ describe('mock authService', () => {
   });
 
   it('rejects wrong credentials with remaining attempts', async () => {
-    await expect(signIn('demo@lumen.app', 'Wrong@1234')).rejects.toMatchObject({
+    await expect(signIn('demo@sonydig.app', 'Wrong@1234')).rejects.toMatchObject({
       code: 'INVALID_CREDENTIALS',
       message: expect.stringMatching(/4 attempts remaining/),
     });
@@ -34,14 +34,14 @@ describe('mock authService', () => {
   it('locks out after 5 failures', async () => {
     for (let i = 0; i < 4; i++) {
       await expect(
-        signIn('demo@lumen.app', 'nope-nope'),
+        signIn('demo@sonydig.app', 'nope-nope'),
       ).rejects.toBeInstanceOf(AuthError);
     }
-    await expect(signIn('demo@lumen.app', 'nope-nope')).rejects.toMatchObject({
+    await expect(signIn('demo@sonydig.app', 'nope-nope')).rejects.toMatchObject({
       code: 'TOO_MANY_ATTEMPTS',
     });
     // Even the right password is refused while locked.
-    await expect(signIn('demo@lumen.app', 'Demo@1234')).rejects.toMatchObject({
+    await expect(signIn('demo@sonydig.app', 'Demo@1234')).rejects.toMatchObject({
       code: 'TOO_MANY_ATTEMPTS',
     });
   });
@@ -55,7 +55,7 @@ describe('mock authService', () => {
 
   it('refuses duplicate emails', async () => {
     await expect(
-      register('Dup', 'demo@lumen.app', 'Valid@123'),
+      register('Dup', 'demo@sonydig.app', 'Valid@123'),
     ).rejects.toMatchObject({
       code: 'EMAIL_IN_USE',
     });

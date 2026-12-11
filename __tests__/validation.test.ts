@@ -23,9 +23,9 @@ describe('validateEmail', () => {
     expect(validateEmail(value)).toMatch(/valid email/i),
   );
   it.each([
-    'demo@lumen.app',
+    'demo@sonydig.app',
     'first.last+tag@sub.company.co.uk',
-    '  Demo@Lumen.App  ',
+    '  Demo@Sonydig.App  ',
   ])('accepts %s', value => expect(validateEmail(value)).toBeNull());
 });
 

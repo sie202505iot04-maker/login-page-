@@ -34,20 +34,14 @@ export default function BrandLogo({ size = 64, showName = true }: Props) {
             </LinearGradient>
           </Defs>
           <Rect width={64} height={64} rx={19} fill="url(#logoGrad)" />
-          {/* Stylised "L" + light ray */}
+          {/* Stylised "S" */}
           <Path
-            d="M23 18v26h18"
+            d="M41 21H28.5a6.25 6.25 0 0 0 0 12.5h7a6.25 6.25 0 0 1 0 12.5H23"
             stroke="#fff"
             strokeWidth={6}
             strokeLinecap="round"
             strokeLinejoin="round"
             fill="none"
-          />
-          <Path
-            d="M33 20.5 44 20.5M38.5 15v11"
-            stroke="#C7D2FE"
-            strokeWidth={4}
-            strokeLinecap="round"
           />
         </Svg>
       </View>

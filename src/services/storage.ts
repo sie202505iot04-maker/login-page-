@@ -5,7 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  * NOTE: AsyncStorage is NOT encrypted. In production, store auth tokens in
  * the Android Keystore (e.g. react-native-keychain / EncryptedSharedPreferences).
  */
-const PREFIX = '@lumen/';
+const PREFIX = '@sonydig/';
 
 export const StorageKeys = {
   session: `${PREFIX}session`,
