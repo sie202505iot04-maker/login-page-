@@ -11,7 +11,6 @@ import {
 import AuthLayout from '../components/AuthLayout';
 import BrandLogo from '../components/BrandLogo';
 import Checkbox from '../components/Checkbox';
-import DemoCredentials from '../components/DemoCredentials';
 import Divider from '../components/Divider';
 import FormBanner from '../components/FormBanner';
 import { GoogleIcon, LockIcon, MailIcon } from '../components/Icons';
@@ -52,7 +51,7 @@ export default function LoginScreen({
 
   const passwordRef = useRef<TextInputInstance>(null);
   const mounted = useRef(true);
-  const anims = useEntranceAnimation(4);
+  const anims = useEntranceAnimation(3);
   const { shake, shakeStyle } = useShake();
 
   useEffect(() => {
@@ -152,17 +151,10 @@ export default function LoginScreen({
     );
   };
 
-  const useDemo = (demoEmail: string, demoPassword: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setErrors({});
-    setFormError(null);
-  };
-
   return (
     <AuthLayout
       footer={
-        <Animated.View style={[styles.footerRow, anims[3]]}>
+        <Animated.View style={[styles.footerRow, anims[2]]}>
           <Text style={styles.footerText}>Don't have an account? </Text>
           <TextLink
             testID="go-register"
@@ -277,10 +269,6 @@ export default function LoginScreen({
           onPress={handleGoogle}
           disabled={loading}
         />
-      </Animated.View>
-
-      <Animated.View style={anims[2]}>
-        <DemoCredentials onUse={useDemo} />
       </Animated.View>
     </AuthLayout>
   );

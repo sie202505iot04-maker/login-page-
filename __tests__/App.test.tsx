@@ -41,7 +41,7 @@ describe('Login screen', () => {
     expect(screen.getByText('Forgot password?')).toBeTruthy();
     expect(screen.getByText('Sign in with Google')).toBeTruthy();
     expect(screen.getByText('Create account')).toBeTruthy();
-    expect(screen.getByText('DEMO MODE')).toBeTruthy();
+    expect(screen.queryByText('DEMO MODE')).toBeNull();
   });
 
   it('shows empty-field errors', async () => {
@@ -94,8 +94,7 @@ describe('Login screen', () => {
 describe('Auth flow', () => {
   it('signs in with demo credentials, then logs out', async () => {
     await renderApp();
-    await fireEvent.press(screen.getByTestId('use-demo'));
-    await fireEvent.press(screen.getByTestId('sign-in-button'));
+    await signInAs('demo@sonydig.app', 'Demo@1234');
     expect(await screen.findByTestId('dashboard')).toBeTruthy();
     expect(screen.getByText(/Alex/)).toBeTruthy();
 

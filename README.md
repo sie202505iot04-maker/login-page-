@@ -13,7 +13,7 @@ A production-style authentication experience built with **React Native CLI 0.88.
 > | Sign in with Google | 🟡 **UI PLACEHOLDER**: shows an explanatory dialog; not connected to Google |
 > | Dashboard figures and activity | 🟡 Sample content |
 >
-> The app shows a **DEMO MODE** badge on the login screen and a notice on the dashboard so nobody mistakes it for a live backend. Mock code lives in one file: `src/services/authService.ts`.
+> The dashboard shows a demo-mode notice so nobody mistakes it for a live backend. Mock code lives in one file: `src/services/authService.ts`.
 
 ---
 
@@ -24,7 +24,6 @@ A production-style authentication experience built with **React Native CLI 0.88.
 | Alex Morgan | `demo@sonydig.app` | `Demo@1234` |
 | Client Reviewer | `client@sonydig.app` | `Review@2026` |
 
-Tip: tap **Use** on the DEMO MODE card on the login screen to fill in the first account.
 You can also create a new account on the **Create account** screen. It is stored on the device and can sign in immediately.
 
 ### Suggested client walkthrough
@@ -42,7 +41,7 @@ You can also create a new account on the **Create account** screen. It is stored
 
 ## 2. Features
 
-**Login screen:** brand logo placeholder, "Welcome back" heading and subtitle, email and password fields with icons, show/hide password, animated Remember Me checkbox, Forgot Password link, Sign In button with spinner and "Signing in…" state, Google Sign-In button, Create Account link, demo credentials card.
+**Login screen:** brand logo placeholder, "Welcome back" heading and subtitle, email and password fields with icons, show/hide password, animated Remember Me checkbox, Forgot Password link, Sign In button with spinner and "Signing in…" state, Google Sign-In button, Create Account link.
 
 **UX details:** staggered entrance animations, animated focus borders, shake on failed submit, press-scale feedback with Android ripple, rounded fields, soft layered shadows, gradient backdrop. Keyboard handling: `KeyboardAvoidingView` plus a scroll view, "Next" moves between fields, "Done" submits, drag to dismiss. Responsive: sizes scale with screen width (320dp to tablets), content width is capped at 460dp, and the layout is safe-area and edge-to-edge aware (Android 15+). Accessibility: labels, roles, live-region error messages, and 44dp+ touch targets.
 
@@ -262,7 +261,7 @@ The UI-flow tests cover: required elements present, empty-field and format error
 1. **Real authentication:** replace the function bodies in `src/services/authService.ts` (`signIn`, `register`, `requestPasswordReset`, `signOut`) with calls to your API, keeping the same signatures. Map server errors to `AuthError` codes.
 2. **Secure token storage:** store tokens in the Android Keystore (e.g. `react-native-keychain`) instead of AsyncStorage, and add refresh-token handling.
 3. **Google Sign-In:** add `@react-native-google-signin/google-signin`, create an OAuth client in Google Cloud Console (Android type, with your package name `com.loginapp` and the SHA-1 from `cd android && ./gradlew signingReport`), and call it from `handleGoogle` in `src/screens/LoginScreen.tsx`. Verify the ID token on your backend.
-4. **Turn off demo mode:** set `demoMode: false` in `src/config/app.ts` (hides the demo badge and credentials) and remove `DEMO_ACCOUNTS`.
+4. **Turn off demo mode:** set `demoMode: false` in `src/config/app.ts` (hides the dashboard demo notice) and remove `DEMO_ACCOUNTS`.
 5. **Branding:** replace the logo in `src/components/BrandLogo.tsx`, the colours in `src/theme/colors.ts`, the app name in `android/app/src/main/res/values/strings.xml`, and the launcher icons in `android/app/src/main/res/mipmap-*`. To change the Android package id, rename `applicationId`/`namespace` in `android/app/build.gradle` and move the Kotlin sources to match.
 6. Enable `enableProguardInReleaseBuilds` and test the release build.
 

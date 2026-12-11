@@ -8,7 +8,7 @@
 export const APP_CONFIG = {
   brandName: 'Sonydig',
   tagline: 'Your workspace, beautifully organised',
-  /** Shows the "Demo mode" ribbon and demo credential hints in the UI. */
+  /** Shows the demo-mode notice on the dashboard. */
   demoMode: true,
   /** Simulated network latency for the mock API, in ms. */
   mockLatencyMs: 1200,
