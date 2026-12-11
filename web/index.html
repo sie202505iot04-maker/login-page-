@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumen login app preview</title>
-<meta name="claude:search" content="A live, clickable browser preview of the Lumen React Native login app inside a phone frame. Sign in with the demo account, try validation errors, register, reset a password and sign out on a mock dashboard. Mobile app prototype, login screen demo.">
+<title>Lumen</title>
+<meta name="description" content="Lumen login app: sign in, register, reset password and dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,32 +14,13 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 main{min-height:100%;display:flex;gap:56px;align-items:center;justify-content:center;padding:32px 20px;flex-wrap:wrap}
-aside{max-width:380px;flex:1 1 300px}
-h1{font-size:40px;line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
-p{margin:0 0 14px;color:var(--mute)}
-.creds{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
-.creds div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
-.creds code{font:14px ui-monospace,monospace;color:var(--ink)}
-.note{font-size:14px}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .phone{width:390px;height:844px;max-height:calc(100vh - 64px);min-height:640px;border-radius:48px;border:11px solid #0f172a;background:#0f172a;box-shadow:0 30px 80px rgba(30,27,75,.35);overflow:hidden;position:relative;flex:none}
 #root{position:absolute;inset:0;display:flex;border-radius:37px;overflow:hidden;background:#f6f7fb}
-@media(max-width:600px){main{padding:0;gap:0;display:block}aside{display:none}.phone{width:100%;height:100vh;height:100dvh;max-height:none;min-height:0;border:0;border-radius:0;box-shadow:none}#root{border-radius:0}}
+@media(max-width:600px){main{padding:0;gap:0;display:block}.phone{width:100%;height:100vh;height:100dvh;max-height:none;min-height:0;border:0;border-radius:0;box-shadow:none}#root{border-radius:0}}
 </style>
 </head>
 <body>
 <main>
-  <aside>
-    <h1>Lumen login app</h1>
-    <p>The real React Native screens from the project, running in the browser. Everything is clickable: sign in, validation errors, Remember me, Forgot password, Create account, the dashboard and sign out.</p>
-    <div class="creds">
-      <div><span>Email</span><code>demo@lumen.app</code></div>
-      <div><span>Password</span><code>Demo@1234</code></div>
-    </div>
-    <p class="note">Sign-in is mock authentication that runs only in this page: no server and no real emails. The Google button is a placeholder. Fonts and shadows differ slightly from an Android phone.</p>
-    <button id="reset" type="button">Reset demo data</button>
-  </aside>
   <div class="phone"><div id="root"></div></div>
 </main>
 <script type="module" src="./main.tsx"></script>

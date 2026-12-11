@@ -13,8 +13,3 @@ function Root() {
 }
 AppRegistry.registerComponent('LoginApp', () => Root);
 AppRegistry.runApplication('LoginApp', { rootTag: document.getElementById('root') });
-
-document.getElementById('reset')?.addEventListener('click', () => {
-  try { Object.keys(localStorage).filter(k => k.startsWith('@lumen/')).forEach(k => localStorage.removeItem(k)); } catch {}
-  location.reload();
-});
