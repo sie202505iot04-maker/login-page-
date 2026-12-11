@@ -278,3 +278,18 @@ The UI-flow tests cover: required elements present, empty-field and format error
 | `jest` | ✅ 34 / 34 tests passing |
 | Production Android JS bundle (`react-native bundle --platform android --dev false`) | ✅ Built (1.4 MB, 19 assets) |
 | Gradle `assembleDebug` / `assembleRelease` | ⚠️ Not run in the build environment: it had no Android SDK and no access to Google's Maven repository. Run section 9 on a machine with Android Studio. |
+
+---
+
+## 14. Web preview and Vercel deployment
+
+The same screens also run in a browser through **react-native-web** (setup in `web/`). This is for demos only; the Android app does not use it.
+
+```bash
+npm run web         # local dev server at http://localhost:5173
+npm run build:web   # static site in web-dist/
+```
+
+**Vercel:** import the GitHub repo and deploy. `vercel.json` already sets the build command (`npm run build:web`), the output folder (`web-dist`) and the Framework Preset (Other), so no dashboard settings are needed. If you changed settings in the Vercel dashboard earlier, clear any overrides under *Project → Settings → Build & Deployment* so `vercel.json` is used. Use Node.js 22.x (*Settings → Build & Deployment → Node.js Version*).
+
+In the browser, the Android pop-up dialogs (Google notice, sign-out confirmation) appear as in-page dialogs, and Remember Me uses the browser's local storage.
